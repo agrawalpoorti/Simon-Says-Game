@@ -13,6 +13,14 @@ document.addEventListener("keypress",function(){
   }
 })
 
+document.addEventListener("click",function(){
+  if(!started){
+    started = true;
+    levelUp();
+  }
+})
+
+
 
 function btnFlash(btn){
   btn.classList.add("flash");
