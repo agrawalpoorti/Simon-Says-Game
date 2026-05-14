@@ -4,7 +4,7 @@ let started = false;
 let level = 0;
 let btnsColor = ["red","green","yellow","purple"];
 let btns = document.querySelectorAll(".btn");
-let highScore = 0;
+let highScore = localStorage.getItem("highScore") || 0;
 
 document.addEventListener("keypress",function(){
   if(!started){
@@ -13,7 +13,11 @@ document.addEventListener("keypress",function(){
   }
 })
 
-document.addEventListener("click",function(){
+document.addEventListener("click",function(event){
+  if(event.target.classList.contains("btn")){
+    return;
+  }
+
   if(!started){
     started = true;
     levelUp();
@@ -49,6 +53,7 @@ function checkColor(idx){
   }
   else{
     highScore = Math.max(highScore,level);
+    localStorage.setItem("highScore", highScore);
     h2.innerText = `Game Over!! Your Score was ${level}.Your Highest Score was ${highScore}!! Press Any key to start again`;
     let body = document.querySelector("body");
     body.style.backgroundColor = "red";
