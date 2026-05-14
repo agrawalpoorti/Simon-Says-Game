@@ -13,19 +13,6 @@ document.addEventListener("keypress",function(){
   }
 })
 
-document.addEventListener("click",function(event){
-  if(event.target.classList.contains("btn")){
-    return;
-  }
-
-  if(!started){
-    started = true;
-    levelUp();
-  }
-})
-
-
-
 function btnFlash(btn){
   btn.classList.add("flash");
   setTimeout(function(){
@@ -66,6 +53,10 @@ function checkColor(idx){
 }
 
 function btnPress(){
+  if(!started){
+    return;
+  }
+
   let btn = this;
   btnFlash(btn);
   let color = btn.getAttribute("id");
